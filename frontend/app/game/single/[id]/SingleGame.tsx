@@ -7,6 +7,7 @@ import BackendGate from "../../../components/BackendGate";
 import LoadingScreen from "../../../components/LoadingScreen";
 import { UsedWords } from "../../../components/UsedWords";
 import { WordDisplay } from "../../../components/WordDisplay";
+import AdSenseScript from "../../../components/AdSenseScript";
 import {
   ApiError,
   armSingleWord,
@@ -295,7 +296,7 @@ function SingleGameRoom() {
     setHold({ kind: "timeout" });
     try {
       applyServerState(await timeoutSingleWord(id, round));
-      report("Time's up", "info");
+      report("");
     } catch (cause) {
       report(messageFrom(cause, "Could not load the next word."), "error");
       setGameClockHold(null);
@@ -335,8 +336,8 @@ function SingleGameRoom() {
       if (result.ok) {
         clockKeyRef.current = "";
         applyServerState(result.state);
-        if (result.points > 0) report(result.message || "Valid", "success");
-        else report(result.message || "Time's up", "info");
+        if (result.points > 0 || result.message === "Valid") report("");
+        else report(result.message === "Time's up" ? "" : result.message, "info");
       } else {
         report(result.message, "error");
         const resume = result.resume_seconds > 0 ? result.resume_seconds : remaining;
@@ -362,7 +363,7 @@ function SingleGameRoom() {
     setHold({ kind: "timeout" });
     try {
       applyServerState(await skipSingleWord(id, state.round));
-      report("New word loaded.", "info");
+      report("");
     } catch (cause) {
       report(messageFrom(cause, "Could not load a new word."), "error");
       setGameClockHold(null);
@@ -458,6 +459,8 @@ function SingleGameRoom() {
         reuseDisabled ? styles.singleGameWithWords : ""
       }`}
     >
+      <AdSenseScript />
+
       <button
         className={`${styles.menuBackButton} ${styles.cornerBackButton}`}
         onClick={() => router.push("/game")}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
 import styles from "../../game.module.css";
+import AdSenseScript from "../../../components/AdSenseScript";
 import BackendGate from "../../../components/BackendGate";
 import LoadingScreen from "../../../components/LoadingScreen";
 import { GameRules } from "../../../components/GameRules";
@@ -809,6 +810,7 @@ function MultiGameRoom() {
 
   return (
     <main className={`${styles.game} ${styles.multiGame}`}>
+      <AdSenseScript />
       <button
         className={`${styles.menuBackButton} ${styles.cornerBackButton}`}
         onClick={() => void leaveRoom()}
