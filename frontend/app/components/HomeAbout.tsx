@@ -2,10 +2,10 @@ export default function HomeAbout() {
   return (
     <section className="home-about" aria-labelledby="home-about-title">
       <h2 id="home-about-title" className="home-about-title">
-        What is Spell·a·bl?
+        What is Syllablink?
       </h2>
       <p>
-        Spell·a·bl is a free multiplayer word-chain game where players take turns creating words
+        Syllablink is a free multiplayer word-chain game where players take turns creating words
         using syllables from previously submitted words.
       </p>
       <p>
@@ -39,7 +39,7 @@ export default function HomeAbout() {
         <li>Keep the chain going for as long as possible!</li>
       </ol>
       <p>
-        Spell·a·bl is designed to make vocabulary practice fun through competitive and cooperative
+        Syllablink is designed to make vocabulary practice fun through competitive and cooperative
         multiplayer gameplay.
       </p>
     </section>

@@ -14,11 +14,11 @@ export default function Home() {
       <main className="home">
       <div className="home-mid-container">
         <h1 className={`home-title ${rubikSprayPaint.className}`}>
-          Spell
+          Syl
           <span className="logo-dot">·</span>
-          a
+          la
           <span className="logo-dot">·</span>
-          bl
+          blink
         </h1>
         <div className="home-mid-bottom-container">
           <PlayButton />

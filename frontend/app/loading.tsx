@@ -2,6 +2,6 @@ import LoadingScreen from "./components/LoadingScreen";
 
 export default function Loading() {
   return (
-  <LoadingScreen label="Loading Spellabl…" detail="Getting things ready" />
+  <LoadingScreen label="Loading Syllablink…" detail="Getting things ready" />
 );
 }

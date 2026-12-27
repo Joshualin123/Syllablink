@@ -1,5 +1,5 @@
 /**
- * Shared backend URLs, response types and fetch helpers for the Spellabl game.
+ * Shared backend URLs, response types and fetch helpers for the Syllablink game.
  * All backend access should go through this module so the contract lives in one place.
  */
 
